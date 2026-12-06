@@ -50,26 +50,24 @@
       background-attachment: fixed;
     }
 
-    /* Vice City cover as blurred, faded background */
+    /* Vice City cover background — less blur, still faded */
     .bg-cover {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-image: url('https://upload.wikimedia.org/wikipedia/en/c/c4/GTASABOX.jpg');
-      /* NOTE: replace the URL above with your own Vice City cover image.
-         Using a public placeholder that is clearly a GTA cover for demonstration.
-         For best results, use a genuine Vice City cover image URL. */
+      background-image: url('https://upload.wikimedia.org/wikipedia/en/2/2d/GTA_Vice_City_box_art.jpg');
+      /* Replace the URL above with your preferred Vice City cover image. */
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      filter: blur(14px) saturate(1.15) brightness(1.08);
-      opacity: 0.28;
-      transform: scale(1.08);
+      filter: blur(4px) saturate(1.15) brightness(1.05);
+      opacity: 0.45;
+      transform: scale(1.04);
       will-change: transform;
     }
 
-    /* Soft pink & blue wash on top of the cover for theme cohesion */
+    /* Soft pink & blue wash on top for theme cohesion */
     .bg-wash {
       position: fixed;
       inset: 0;
@@ -77,9 +75,9 @@
       pointer-events: none;
       background: linear-gradient(
         160deg,
-        rgba(252, 228, 240, 0.72) 0%,
-        rgba(232, 244, 253, 0.6) 45%,
-        rgba(214, 236, 252, 0.72) 100%
+        rgba(252, 228, 240, 0.55) 0%,
+        rgba(232, 244, 253, 0.42) 45%,
+        rgba(214, 236, 252, 0.55) 100%
       );
     }
 
@@ -100,7 +98,7 @@
       right: -80px;
       width: min(380px, 55vw);
       height: min(380px, 55vw);
-      background: radial-gradient(circle, rgba(255, 182, 213, 0.45) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 182, 213, 0.4) 0%, transparent 70%);
       filter: blur(20px);
     }
 
@@ -109,7 +107,7 @@
       left: -80px;
       width: min(420px, 60vw);
       height: min(420px, 60vw);
-      background: radial-gradient(circle, rgba(145, 200, 245, 0.4) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(145, 200, 245, 0.35) 0%, transparent 70%);
       filter: blur(20px);
     }
 
@@ -326,7 +324,7 @@
       text-wrap: balance;
     }
 
-    /* Reduced motion preference for smoothness & accessibility */
+    /* Reduced motion preference */
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -338,7 +336,7 @@
       }
       .card { animation: none; opacity: 1; transform: none; }
       .cta-button::after { display: none; }
-      .bg-cover { filter: blur(14px) saturate(1.1) brightness(1.08); }
+      .bg-cover { filter: blur(4px) saturate(1.1) brightness(1.05); }
     }
 
     /* Small phones */
@@ -356,7 +354,7 @@
       }
     }
 
-    /* Landscape phones — keep it compact & smooth */
+    /* Landscape phones — compact & smooth */
     @media (max-height: 520px) and (orientation: landscape) {
       body {
         align-items: flex-start;
@@ -377,7 +375,7 @@
   </style>
 </head>
 <body>
-  <!-- Blurred, faded Vice City cover background -->
+  <!-- Vice City cover background — less blur, faded -->
   <div class="bg-cover" aria-hidden="true"></div>
   <!-- Themed pink & sky-blue wash -->
   <div class="bg-wash" aria-hidden="true"></div>
