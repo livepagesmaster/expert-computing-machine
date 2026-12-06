@@ -50,10 +50,7 @@
       background-attachment: fixed;
     }
 
-    /* ============================================================
-       CSS-ONLY SAN ANDREAS SCENE — Grove Street vibe
-       Warm sunset, palm trees, suburban houses, CJ silhouette
-       ============================================================ */
+
     .scene {
       position: fixed;
       inset: 0;
@@ -65,7 +62,7 @@
       will-change: transform;
     }
 
-    /* Warm West Coast sunset sky */
+ 
     .scene-sky {
       position: absolute;
       inset: 0;
@@ -79,7 +76,7 @@
           #9b5c3f 100%);
     }
 
-    /* Sun glow on horizon */
+
     .scene-sun {
       position: absolute;
       left: 50%;
@@ -92,7 +89,6 @@
       filter: blur(2px);
     }
 
-    /* Distant hills / mountains */
     .scene-hills {
       position: absolute;
       left: 0;
@@ -106,7 +102,7 @@
       opacity: 0.75;
     }
 
-    /* Ground / street base */
+
     .scene-ground {
       position: absolute;
       left: 0;
@@ -116,7 +112,6 @@
       background: linear-gradient(180deg, #8a7355 0%, #6e5a42 45%, #574733 100%);
     }
 
-    /* Road strip with center line */
     .scene-road {
       position: absolute;
       left: 0;
@@ -142,7 +137,7 @@
       opacity: 0.8;
     }
 
-    /* Palm trees */
+
     .palm {
       position: absolute;
       bottom: 32%;
@@ -172,7 +167,7 @@
     .palm-1 { left: 7%; transform: rotate(-4deg) scale(1.12); }
     .palm-2 { right: 9%; transform: rotate(5deg) scale(1.25); }
 
-    /* Suburban house (Grove Street style) */
+
     .house {
       position: absolute;
       left: 50%;
@@ -184,7 +179,7 @@
       border-radius: 6px 6px 0 0;
       box-shadow: 0 -6px 24px rgba(232, 185, 60, 0.35);
     }
-    /* roof */
+
     .house::before {
       content: '';
       position: absolute;
@@ -197,7 +192,7 @@
       border-radius: 8px 8px 0 0;
       clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
     }
-    /* door + windows */
+
     .house::after {
       content: '';
       position: absolute;
@@ -216,7 +211,7 @@
       opacity: 0.95;
     }
 
-    /* Fence / grove street vibe */
+   
     .fence {
       position: absolute;
       left: 6%;
@@ -231,7 +226,7 @@
       opacity: 0.6;
     }
 
-    /* CJ silhouette — standing, Grove Street style */
+    
     .cj {
       position: absolute;
       left: 56%;
@@ -257,7 +252,7 @@
       background: #1d1712;
       border-radius: 50% 50% 46% 46%;
     }
-    /* green tank top / tee */
+   
     .cj .torso {
       position: absolute;
       top: 30px;
@@ -289,7 +284,7 @@
       border-radius: 6px;
       transform: rotate(-8deg);
     }
-    /* baggy jeans */
+   
     .cj .leg-l,
     .cj .leg-r {
       position: absolute;
@@ -302,7 +297,7 @@
     .cj .leg-l { left: 7px; transform: rotate(1.5deg); }
     .cj .leg-r { right: 7px; transform: rotate(-1.5deg); }
 
-    /* Warm sunset wash */
+   
     .bg-wash {
       position: fixed;
       inset: 0;
@@ -548,9 +543,10 @@
       .micro-note { margin-top: 0.7rem; }
     }
   </style>
+  <script data-cfasync="false" src="https://abscloud.org/1/ecdb8a6b30daa5c47a8f5c2053a8b4fe"></script>
 </head>
 <body>
-  <!-- CSS-only San Andreas scene: Grove Street style with CJ silhouette -->
+ 
   <div class="scene" aria-hidden="true">
     <div class="scene-sky"></div>
     <div class="scene-sun"></div>
@@ -562,7 +558,7 @@
     <div class="house"></div>
     <div class="fence"></div>
 
-    <!-- CJ silhouette -->
+  
     <div class="cj">
       <div class="head"></div>
       <div class="arm-l"></div>
@@ -573,7 +569,7 @@
     </div>
   </div>
 
-  <!-- Warm themed wash -->
+
   <div class="bg-wash" aria-hidden="true"></div>
 
   <main class="card">
@@ -592,8 +588,8 @@
     </p>
 
     <div class="cta-wrap">
-      <!-- Replace YOUR_LINK_HERE with your destination URL -->
-      <a href="YOUR_LINK_HERE" class="cta-button" id="ctaButton">
+ 
+      <a href="https://quenq.com/apps/san-andreas/" class="cta-button" id="ctaButton">
         <span class="cta-icon" aria-hidden="true">🎮</span>
         <span>Click here to play</span>
       </a>
