@@ -2,78 +2,112 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>San Andreas — Experience the Legend</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
+    *,
+    *::before,
+    *::after {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
+    :root {
+      --pink: #f07db4;
+      --blue: #7bb8ea;
+      --ink: #2b2b3a;
+      --muted: #6b6b80;
+      --soft: #8a8aa0;
+      --card-bg: rgba(255, 255, 255, 0.72);
+      --radius-card: 32px;
+      --radius-pill: 60px;
+    }
+
+    html, body {
+      height: 100%;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      padding: clamp(1rem, 4vw, 2rem);
       background: linear-gradient(160deg, #fce4f0 0%, #e8f4fd 50%, #d6ecfc 100%);
+      background-attachment: fixed;
+      color: var(--ink);
       position: relative;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
-    /* subtle decorative orbs */
-    body::before {
+    /* Decorative soft orbs — GPU accelerated for smoothness */
+    body::before,
+    body::after {
       content: '';
-      position: absolute;
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+      transform: translateZ(0);
+    }
+
+    body::before {
       top: -120px;
       right: -80px;
-      width: 380px;
-      height: 380px;
+      width: min(380px, 55vw);
+      height: min(380px, 55vw);
       background: radial-gradient(circle, rgba(255, 182, 213, 0.55) 0%, transparent 70%);
-      border-radius: 50%;
       filter: blur(20px);
-      z-index: 0;
     }
 
     body::after {
-      content: '';
-      position: absolute;
       bottom: -120px;
       left: -80px;
-      width: 420px;
-      height: 420px;
+      width: min(420px, 60vw);
+      height: min(420px, 60vw);
       background: radial-gradient(circle, rgba(145, 200, 245, 0.5) 0%, transparent 70%);
-      border-radius: 50%;
       filter: blur(20px);
-      z-index: 0;
     }
 
     .card {
       position: relative;
       z-index: 1;
-      max-width: 600px;
       width: 100%;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(18px);
+      max-width: 600px;
+      background: var(--card-bg);
       -webkit-backdrop-filter: blur(18px);
-      border-radius: 32px;
-      padding: 2.8rem 2.5rem 2.4rem;
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius-card);
+      padding: clamp(1.6rem, 5vw, 2.8rem) clamp(1.25rem, 4.5vw, 2.5rem) clamp(1.5rem, 4vw, 2.4rem);
       text-align: center;
-      box-shadow: 
+      box-shadow:
         0 30px 60px -15px rgba(120, 140, 180, 0.35),
         0 0 0 1px rgba(255, 255, 255, 0.8) inset;
       border: 1px solid rgba(255, 255, 255, 0.9);
-      animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: cardIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+      will-change: transform, opacity;
     }
 
     @keyframes cardIn {
-      from { opacity: 0; transform: translateY(24px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
     }
 
     .eyebrow {
@@ -82,15 +116,16 @@
       gap: 8px;
       background: linear-gradient(135deg, #ffe0ef, #d9edff);
       color: #7a4f6d;
-      font-size: 0.72rem;
+      font-size: clamp(0.6rem, 2.2vw, 0.72rem);
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       padding: 0.45rem 1.1rem;
       border-radius: 40px;
-      margin-bottom: 1.6rem;
+      margin-bottom: clamp(1rem, 3vw, 1.6rem);
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 0 4px 12px rgba(180, 160, 200, 0.15);
+      white-space: nowrap;
     }
 
     .eyebrow .dot {
@@ -100,6 +135,7 @@
       background: #5eb0e5;
       box-shadow: 0 0 0 3px rgba(94, 176, 229, 0.25);
       animation: blink 2s ease-in-out infinite;
+      flex-shrink: 0;
     }
 
     @keyframes blink {
@@ -108,12 +144,14 @@
     }
 
     h1 {
-      font-size: 2.9rem;
+      font-size: clamp(1.75rem, 7vw, 2.9rem);
       font-weight: 800;
       line-height: 1.08;
       letter-spacing: -0.035em;
-      color: #2b2b3a;
-      margin-bottom: 0.9rem;
+      color: var(--ink);
+      margin-bottom: clamp(0.7rem, 2vw, 0.9rem);
+      overflow-wrap: break-word;
+      text-wrap: balance;
     }
 
     h1 .gradient-text {
@@ -122,21 +160,23 @@
       background-clip: text;
       -webkit-text-fill-color: transparent;
       color: transparent;
+      display: inline-block;
     }
 
     .subtext {
-      font-size: 1.05rem;
+      font-size: clamp(0.9rem, 2.6vw, 1.05rem);
       font-weight: 500;
-      color: #6b6b80;
+      color: var(--muted);
       line-height: 1.6;
-      margin-bottom: 2.2rem;
+      margin-bottom: clamp(1.5rem, 4.5vw, 2.2rem);
       max-width: 420px;
       margin-left: auto;
       margin-right: auto;
+      text-wrap: pretty;
     }
 
     .cta-wrap {
-      margin-bottom: 1.8rem;
+      margin-bottom: clamp(1.2rem, 3.5vw, 1.8rem);
     }
 
     .cta-button {
@@ -146,24 +186,30 @@
       gap: 10px;
       width: 100%;
       max-width: 380px;
-      padding: 1.15rem 2rem;
+      padding: clamp(0.9rem, 3vw, 1.15rem) clamp(1.2rem, 4vw, 2rem);
       font-family: inherit;
-      font-size: 1.22rem;
+      font-size: clamp(1rem, 3.4vw, 1.22rem);
       font-weight: 800;
       letter-spacing: 0.02em;
       color: #ffffff;
-      background: linear-gradient(135deg, #f07db4 0%, #7bb8ea 100%);
+      background: linear-gradient(135deg, var(--pink) 0%, var(--blue) 100%);
       border: none;
-      border-radius: 60px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
       text-decoration: none;
-      box-shadow: 
+      box-shadow:
         0 16px 32px -8px rgba(224, 108, 166, 0.45),
         0 6px 14px -4px rgba(94, 160, 220, 0.35),
         0 2px 0 rgba(255, 255, 255, 0.4) inset;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      transition:
+        transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.25s ease;
       position: relative;
       overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      will-change: transform;
     }
 
     .cta-button::after {
@@ -173,14 +219,15 @@
       left: -100%;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
-      transition: left 0.6s ease;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transition: left 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
     }
 
     .cta-button:hover {
-      transform: translateY(-2px);
+      transform: translate3d(0, -2px, 0);
       filter: brightness(1.03);
-      box-shadow: 
+      box-shadow:
         0 20px 38px -8px rgba(224, 108, 166, 0.55),
         0 8px 18px -4px rgba(94, 160, 220, 0.45),
         0 2px 0 rgba(255, 255, 255, 0.4) inset;
@@ -191,25 +238,32 @@
     }
 
     .cta-button:active {
-      transform: translateY(1px) scale(0.99);
+      transform: translate3d(0, 1px, 0) scale(0.985);
+      transition-duration: 0.1s;
+    }
+
+    .cta-button:focus-visible {
+      outline: 3px solid rgba(122, 175, 220, 0.65);
+      outline-offset: 3px;
     }
 
     .cta-icon {
-      font-size: 1.4rem;
+      font-size: 1.4em;
       line-height: 1;
-      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15));
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+      flex-shrink: 0;
     }
 
     .trust-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 1.4rem;
+      gap: clamp(0.7rem, 3vw, 1.4rem);
       flex-wrap: wrap;
-      font-size: 0.82rem;
+      font-size: clamp(0.7rem, 2.3vw, 0.82rem);
       font-weight: 600;
-      color: #8a8aa0;
-      padding-top: 1.4rem;
+      color: var(--soft);
+      padding-top: clamp(1rem, 3vw, 1.4rem);
       border-top: 1px solid rgba(150, 170, 200, 0.25);
     }
 
@@ -217,6 +271,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
     }
 
     .trust-item svg {
@@ -225,45 +280,65 @@
       flex-shrink: 0;
     }
 
-    .star-fill {
-      color: #f5b83d;
-    }
-
-    .check-fill {
-      color: #6bbf8a;
-    }
-
-    .shield-fill {
-      color: #7bb8ea;
-    }
+    .star-fill { color: #f5b83d; }
+    .check-fill { color: #6bbf8a; }
+    .shield-fill { color: var(--blue); }
 
     .micro-note {
-      margin-top: 1.6rem;
-      font-size: 0.68rem;
+      margin-top: clamp(1rem, 3vw, 1.6rem);
+      font-size: clamp(0.6rem, 2vw, 0.68rem);
       font-weight: 500;
       color: #a5a5b8;
       letter-spacing: 0.02em;
+      text-wrap: balance;
     }
 
-    @media (max-width: 520px) {
+    /* Reduced motion preference for smoothness & accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .card { animation: none; opacity: 1; transform: none; }
+      .cta-button::after { display: none; }
+    }
+
+    /* Small phones */
+    @media (max-width: 380px) {
       .card {
-        padding: 2rem 1.5rem 1.8rem;
-        border-radius: 26px;
-      }
-      h1 {
-        font-size: 2.1rem;
-      }
-      .subtext {
-        font-size: 0.95rem;
-      }
-      .cta-button {
-        font-size: 1.05rem;
-        padding: 1rem 1.4rem;
+        padding: 1.4rem 1rem 1.3rem;
+        border-radius: 24px;
       }
       .trust-row {
-        gap: 0.9rem;
-        font-size: 0.75rem;
+        gap: 0.6rem;
       }
+      .trust-item svg {
+        width: 13px;
+        height: 13px;
+      }
+    }
+
+    /* Landscape phones — keep it compact & smooth */
+    @media (max-height: 520px) and (orientation: landscape) {
+      body {
+        align-items: flex-start;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+      }
+      .card {
+        padding: 1.2rem 1.5rem;
+      }
+      .eyebrow { margin-bottom: 0.8rem; }
+      h1 { font-size: clamp(1.4rem, 4.5vw, 2rem); margin-bottom: 0.5rem; }
+      .subtext { margin-bottom: 1rem; font-size: 0.85rem; }
+      .cta-wrap { margin-bottom: 1rem; }
+      .cta-button { padding: 0.75rem 1.4rem; font-size: 0.95rem; }
+      .trust-row { padding-top: 0.8rem; gap: 0.8rem; }
+      .micro-note { margin-top: 0.7rem; }
     }
   </style>
 </head>
@@ -284,9 +359,9 @@
     </p>
 
     <div class="cta-wrap">
-      <!-- Replace href with your destination link -->
+      <!-- Replace YOUR_LINK_HERE with your destination URL -->
       <a href="YOUR_LINK_HERE" class="cta-button" id="ctaButton">
-        <span class="cta-icon">🎮</span>
+        <span class="cta-icon" aria-hidden="true">🎮</span>
         <span>Click here to play</span>
       </a>
     </div>
