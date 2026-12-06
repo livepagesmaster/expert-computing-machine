@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🔥 GTA San Andreas — Play now, relive the legend</title>
-  <!-- Google Font & simple reset -->
+  <title>San Andreas — Experience the Legend</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -16,333 +15,306 @@
     }
 
     body {
-      background: #0b0f14;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 100vh;
       padding: 1.5rem;
-      color: #f0f4fa;
+      background: linear-gradient(160deg, #fce4f0 0%, #e8f4fd 50%, #d6ecfc 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* subtle decorative orbs */
+    body::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -80px;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(255, 182, 213, 0.55) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(20px);
+      z-index: 0;
+    }
+
+    body::after {
+      content: '';
+      position: absolute;
+      bottom: -120px;
+      left: -80px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(145, 200, 245, 0.5) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(20px);
+      z-index: 0;
     }
 
     .card {
-      max-width: 700px;
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
       width: 100%;
-      background: linear-gradient(145deg, #121a24 0%, #0e141c 100%);
-      border-radius: 2.5rem;
-      box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 215, 0, 0.15) inset;
-      padding: 2rem 2rem 2.5rem;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 32px;
+      padding: 2.8rem 2.5rem 2.4rem;
       text-align: center;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-      border: 1px solid rgba(255, 200, 50, 0.2);
+      box-shadow: 
+        0 30px 60px -15px rgba(120, 140, 180, 0.35),
+        0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      animation: cardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
-    .card:hover {
-      box-shadow: 0 30px 60px -10px #000, 0 0 0 1px #ffd96666 inset;
-      transform: scale(1.01);
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .game-badge {
-      display: inline-block;
-      background: #1f2a36;
-      padding: 0.35rem 1rem;
-      border-radius: 40px;
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      font-weight: 600;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ffe0ef, #d9edff);
+      color: #7a4f6d;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #c9d9e8;
-      border: 1px solid #3e4d5e;
-      margin-bottom: 1.25rem;
+      padding: 0.45rem 1.1rem;
+      border-radius: 40px;
+      margin-bottom: 1.6rem;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(180, 160, 200, 0.15);
+    }
+
+    .eyebrow .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #5eb0e5;
+      box-shadow: 0 0 0 3px rgba(94, 176, 229, 0.25);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
     }
 
     h1 {
-      font-size: 2.8rem;
+      font-size: 2.9rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 0.75rem;
-      color: #fff;
-      text-shadow: 0 0 15px rgba(255, 210, 0, 0.4);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      color: #2b2b3a;
+      margin-bottom: 0.9rem;
     }
 
-    .highlight {
-      background: linear-gradient(135deg, #ffe57f, #ffb347);
+    h1 .gradient-text {
+      background: linear-gradient(120deg, #e86ba8 10%, #5aa9e6 90%);
       -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
       background-clip: text;
-      font-weight: 800;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
     }
 
-    .subhead {
-      font-size: 1.25rem;
-      color: #b1c2d4;
-      margin-bottom: 2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .subtext {
+      font-size: 1.05rem;
       font-weight: 500;
+      color: #6b6b80;
+      line-height: 1.6;
+      margin-bottom: 2.2rem;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .pulse-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      background: #3eff8b;
-      border-radius: 50%;
-      box-shadow: 0 0 12px #3eff8b;
-      animation: pulse 1.6s infinite;
-      margin-right: 4px;
-    }
-
-    @keyframes pulse {
-      0% { opacity: 0.7; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.3); }
-      100% { opacity: 0.7; transform: scale(1); }
-    }
-
-    .cta-section {
-      background: rgba(0, 0, 0, 0.35);
-      border-radius: 2rem;
-      padding: 1.5rem 1.5rem 1.75rem;
-      margin: 1.5rem 0 1rem;
-      border: 1px solid #2c3846;
+    .cta-wrap {
+      margin-bottom: 1.8rem;
     }
 
     .cta-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      background: linear-gradient(145deg, #f5c542, #e6a800);
-      color: #0b0f14;
-      font-weight: 800;
-      font-size: 1.8rem;
-      padding: 1rem 2.5rem;
-      border-radius: 60px;
-      border: none;
+      gap: 10px;
       width: 100%;
-      max-width: 450px;
-      margin: 0 auto 0.5rem;
+      max-width: 380px;
+      padding: 1.15rem 2rem;
+      font-family: inherit;
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f07db4 0%, #7bb8ea 100%);
+      border: none;
+      border-radius: 60px;
       cursor: pointer;
       text-decoration: none;
-      box-shadow: 0 15px 25px -8px #e6a80080, 0 4px 0 #b87c00;
-      transition: all 0.1s ease;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-      text-transform: uppercase;
-      border: 2px solid #ffde7a;
+      box-shadow: 
+        0 16px 32px -8px rgba(224, 108, 166, 0.45),
+        0 6px 14px -4px rgba(94, 160, 220, 0.35),
+        0 2px 0 rgba(255, 255, 255, 0.4) inset;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-button::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transition: left 0.6s ease;
     }
 
     .cta-button:hover {
-      background: linear-gradient(145deg, #ffd966, #f0b400);
       transform: translateY(-2px);
-      box-shadow: 0 20px 30px -8px #f5c542cc, 0 6px 0 #b87c00;
+      filter: brightness(1.03);
+      box-shadow: 
+        0 20px 38px -8px rgba(224, 108, 166, 0.55),
+        0 8px 18px -4px rgba(94, 160, 220, 0.45),
+        0 2px 0 rgba(255, 255, 255, 0.4) inset;
+    }
+
+    .cta-button:hover::after {
+      left: 100%;
     }
 
     .cta-button:active {
-      transform: translateY(4px);
-      box-shadow: 0 8px 15px -5px #e6a800, 0 1px 0 #b87c00;
+      transform: translateY(1px) scale(0.99);
     }
 
-    .button-icon {
-      font-size: 2rem;
-      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+    .cta-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+      filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15));
     }
 
-    .urgency {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #ffb347;
-      letter-spacing: 0.3px;
+    .trust-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-top: 0.8rem;
-      background: #1f1a0a;
-      padding: 0.5rem 1rem;
-      border-radius: 40px;
-      border: 1px solid #bd8f2e;
-      width: fit-content;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .feature-grid {
-      display: flex;
+      gap: 1.4rem;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 1.2rem;
-      margin: 2rem 0 1.5rem;
-      font-size: 0.9rem;
-      color: #b1c2d4;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #8a8aa0;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(150, 170, 200, 0.25);
     }
 
-    .feature-item {
-      display: flex;
+    .trust-item {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #1b2430;
-      padding: 0.4rem 1.2rem;
-      border-radius: 40px;
-      border: 1px solid #334152;
+    }
+
+    .trust-item svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .star-fill {
+      color: #f5b83d;
+    }
+
+    .check-fill {
+      color: #6bbf8a;
+    }
+
+    .shield-fill {
+      color: #7bb8ea;
+    }
+
+    .micro-note {
+      margin-top: 1.6rem;
+      font-size: 0.68rem;
       font-weight: 500;
+      color: #a5a5b8;
+      letter-spacing: 0.02em;
     }
 
-    .feature-item .emoji {
-      font-size: 1.2rem;
-    }
-
-    .trust-note {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      margin-top: 2rem;
-      font-size: 0.8rem;
-      color: #7f8f9f;
-      flex-wrap: wrap;
-    }
-
-    .trust-note span {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .divider {
-      width: 4px;
-      height: 4px;
-      background: #3d4d5e;
-      border-radius: 50%;
-    }
-
-    .fake-players {
-      display: inline-block;
-      background: #2c1e0e;
-      padding: 0.3rem 1.2rem;
-      border-radius: 30px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #ffc107;
-      border: 1px solid #f5b04233;
-      margin-bottom: 1rem;
-    }
-
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       .card {
-        padding: 1.5rem 1.2rem 2rem;
+        padding: 2rem 1.5rem 1.8rem;
+        border-radius: 26px;
       }
       h1 {
-        font-size: 2rem;
+        font-size: 2.1rem;
+      }
+      .subtext {
+        font-size: 0.95rem;
       }
       .cta-button {
-        font-size: 1.4rem;
-        padding: 0.9rem 1.2rem;
+        font-size: 1.05rem;
+        padding: 1rem 1.4rem;
       }
-      .subhead {
-        font-size: 1rem;
+      .trust-row {
+        gap: 0.9rem;
+        font-size: 0.75rem;
       }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <!-- badge -->
-    <div class="game-badge">🏆 LEGENDARY RE-RELEASE</div>
+  <main class="card">
+    <div class="eyebrow">
+      <span class="dot"></span>
+      Classic Reborn
+    </div>
 
-    <!-- clickbait headline -->
     <h1>
-      <span class="highlight">PLAY SAN ANDREAS</span><br>
-      IN YOUR BROWSER — RIGHT NOW
+      Play <span class="gradient-text">San&nbsp;Andreas</span><br>
+      right now
     </h1>
 
-    <div class="subhead">
-      <span class="pulse-dot"></span> No install. No waiting. Just chaos.
-    </div>
+    <p class="subtext">
+      The open-world legend, remastered for the modern web. Jump straight in — no downloads, no waiting.
+    </p>
 
-    <!-- limited time / fake urgency -->
-    <div class="fake-players">
-      🔥 12,847 players online — servers almost full
-    </div>
-
-    <!-- main CTA area -->
-    <div class="cta-section">
-      <a href="#" class="cta-button" id="playButton">
-        <span class="button-icon">🎮</span>
-        <span>CLICK HERE TO PLAY</span>
+    <div class="cta-wrap">
+      <!-- Replace href with your destination link -->
+      <a href="YOUR_LINK_HERE" class="cta-button" id="ctaButton">
+        <span class="cta-icon">🎮</span>
+        <span>Click here to play</span>
       </a>
-      <div class="urgency">
-        ⏳ Limited slots — instant access
-      </div>
     </div>
 
-    <!-- feature highlights (professional clickbait) -->
-    <div class="feature-grid">
-      <div class="feature-item">
-        <span class="emoji">🚗</span> Full map
-      </div>
-      <div class="feature-item">
-        <span class="emoji">🔫</span> All missions
-      </div>
-      <div class="feature-item">
-        <span class="emoji">🌆</span> 4K remaster
-      </div>
-      <div class="feature-item">
-        <span class="emoji">⚡</span> Instant play
-      </div>
-      <div class="feature-item">
-        <span class="emoji">🎵</span> Original OST
-      </div>
+    <div class="trust-row">
+      <span class="trust-item">
+        <svg class="star-fill" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6L12 2z"/>
+        </svg>
+        4.9 rating
+      </span>
+      <span class="trust-item">
+        <svg class="check-fill" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/>
+        </svg>
+        No install
+      </span>
+      <span class="trust-item">
+        <svg class="shield-fill" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1L3 5v6c0 5.5 3.8 10.7 9 12 5.2-1.3 9-6.5 9-12V5l-9-4z"/>
+        </svg>
+        100% safe
+      </span>
     </div>
 
-    <!-- trust / fake stats -->
-    <div class="trust-note">
-      <span>⭐ 4.9/5 (32k ratings)</span>
-      <span class="divider"></span>
-      <span>🛡️ 100% safe</span>
-      <span class="divider"></span>
-      <span>💯 No download</span>
+    <div class="micro-note">
+      Instant access · Original soundtrack · Full map included
     </div>
-
-    <!-- small disclaimer for professionalism (but still clickbait) -->
-    <div style="font-size: 0.6rem; color: #4d5e6e; margin-top: 2rem; letter-spacing: 0.3px;">
-      *This is a parody landing page. Click does not initiate a real game — but the legend never dies.
-    </div>
-  </div>
-
-  <!-- tiny interactive effect — just for fun / professional clickbait vibe -->
-  <script>
-    (function() {
-      const playBtn = document.getElementById('playButton');
-      if (playBtn) {
-        playBtn.addEventListener('click', function(e) {
-          e.preventDefault();
-          // just a playful clickbait animation — no redirect, but confirms the click
-          const originalText = playBtn.innerHTML;
-          playBtn.innerHTML = '<span class="button-icon">⏳</span><span>LOADING SAN ANDREAS…</span>';
-          playBtn.style.opacity = '0.85';
-          playBtn.style.pointerEvents = 'none';
-
-          setTimeout(() => {
-            playBtn.innerHTML = '<span class="button-icon">✅</span><span>YOU’RE IN! (DEMO)</span>';
-            playBtn.style.opacity = '1';
-            // subtle alert to mimic "almost there" (but no real game)
-            setTimeout(() => {
-              alert('🎮 This is a clickbait demo — but you’ve got the spirit of San Andreas. “Ah shit, here we go again.”');
-              // reset button after alert
-              playBtn.innerHTML = originalText;
-              playBtn.style.pointerEvents = 'auto';
-            }, 600);
-          }, 1200);
-        });
-      }
-    })();
-  </script>
+  </main>
 </body>
 </html>
