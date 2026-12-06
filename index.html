@@ -50,66 +50,257 @@
       background-attachment: fixed;
     }
 
-    /* Vice City background — Tommy near hotel, light blur & faded */
-    .bg-cover {
+    /* ============================================================
+       CSS-ONLY VICE CITY SCENE — always loads, no external images
+       Tommy silhouette standing near a neon hotel
+       ============================================================ */
+    .scene {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-image: url('https://i.pinimg.com/originals/3b/55/4e/3b554e7d2c2f1a1a3e1e1e1e1e1e1e1e.jpg');
-      /* Fallback image if the above fails — Tommy Vercetti official art */
-      background-image: url('https://upload.wikimedia.org/wikipedia/en/thumb/9/9d/Tommy_Vercetti.jpg/220px-Tommy_Vercetti.jpg');
-      background-size: cover;
-      background-position: center 25%;
-      background-repeat: no-repeat;
-      filter: blur(3px) saturate(1.1) brightness(1.02);
-      opacity: 0.5;
-      transform: scale(1.02);
+      overflow: hidden;
+      opacity: 0.55;
+      filter: blur(2.5px) saturate(1.15);
       will-change: transform;
     }
 
-    /* Pink & sky-blue wash on top for theme cohesion */
+    /* Sunset sky gradient */
+    .scene-sky {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg,
+          #ffd1e8 0%,
+          #ffc0dd 22%,
+          #f5a8d8 40%,
+          #b9c9f5 65%,
+          #8fb9e8 82%,
+          #5f8fd0 100%);
+    }
+
+    /* Sun glow on horizon */
+    .scene-sun {
+      position: absolute;
+      left: 50%;
+      bottom: 34%;
+      width: 220px;
+      height: 220px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff2c4 0%, #ffd27a 40%, rgba(255, 170, 130, 0) 72%);
+      filter: blur(2px);
+    }
+
+    /* Ocean band at horizon */
+    .scene-sea {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 42%;
+      background: linear-gradient(180deg, #7ba6d8 0%, #4f7fbf 55%, #35639f 100%);
+      opacity: 0.9;
+    }
+
+    /* Palm tree silhouettes (left & right) */
+    .palm {
+      position: absolute;
+      bottom: 36%;
+      width: 8px;
+      height: 150px;
+      background: linear-gradient(180deg, #3a2b4a, #241a30);
+      border-radius: 4px;
+      transform-origin: bottom center;
+    }
+    .palm::before,
+    .palm::after {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 90px;
+      height: 26px;
+      background: #2c1f3a;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      transform: translateX(-50%) rotate(-18deg);
+    }
+    .palm::after {
+      transform: translateX(-50%) rotate(18deg);
+      width: 80px;
+      height: 22px;
+    }
+    .palm-1 { left: 8%; transform: rotate(-4deg) scale(1.15); }
+    .palm-2 { right: 10%; transform: rotate(5deg) scale(1.3); }
+
+    /* Hotel building silhouette */
+    .hotel {
+      position: absolute;
+      left: 50%;
+      bottom: 34%;
+      width: 280px;
+      height: 230px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #4a3a63 0%, #2e2444 60%, #221a33 100%);
+      border-radius: 6px 6px 0 0;
+      box-shadow: 0 -6px 24px rgba(255, 140, 200, 0.35);
+    }
+    /* hotel neon sign band */
+    .hotel::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 210px;
+      height: 18px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #ff7fc4, #7ec8ff);
+      box-shadow: 0 0 18px #ff7fc4, 0 0 34px #7ec8ff66;
+      opacity: 0.95;
+    }
+    /* hotel windows */
+    .hotel::after {
+      content: '';
+      position: absolute;
+      top: 48px;
+      left: 24px;
+      width: 232px;
+      height: 150px;
+      background-image:
+        radial-gradient(circle, #ffd27a 0 3px, transparent 3.5px),
+        radial-gradient(circle, #ffd27a 0 3px, transparent 3.5px),
+        radial-gradient(circle, #9fd8ff 0 3px, transparent 3.5px),
+        radial-gradient(circle, #ffd27a 0 3px, transparent 3.5px);
+      background-size: 46px 46px;
+      background-position: 6px 6px, 6px 46px, 46px 6px, 46px 46px;
+      background-repeat: repeat;
+      opacity: 0.85;
+    }
+
+    /* Boardwalk / road strip in front of hotel */
+    .boardwalk {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 26%;
+      height: 8%;
+      background: linear-gradient(180deg, #3a2f4d 0%, #2a2138 100%);
+    }
+
+    /* Tommy silhouette — standing, facing slightly right, near hotel */
+    .tommy {
+      position: absolute;
+      left: 56%;
+      bottom: 34%;
+      width: 62px;
+      height: 168px;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+      animation: tommySway 7s ease-in-out infinite;
+    }
+    @keyframes tommySway {
+      0%, 100% { transform: translateX(-50%) rotate(0.6deg); }
+      50%      { transform: translateX(-50%) rotate(-0.6deg); }
+    }
+
+    /* head */
+    .tommy .head {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 34px;
+      background: #1d1526;
+      border-radius: 50% 50% 46% 46%;
+    }
+    /* torso — hawaiian shirt body */
+    .tommy .torso {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 70px;
+      background: linear-gradient(180deg, #e980b8 0%, #c85a9a 100%);
+      border-radius: 12px 12px 8px 8px;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.18);
+    }
+    /* shirt pattern hints */
+    .tommy .torso::before {
+      content: '';
+      position: absolute;
+      inset: 8px 6px;
+      background-image:
+        radial-gradient(circle, #7ec8ff 0 2px, transparent 2.5px),
+        radial-gradient(circle, #ffe27a 0 2px, transparent 2.5px);
+      background-size: 18px 18px, 18px 18px;
+      background-position: 0 0, 9px 9px;
+      border-radius: 8px;
+      opacity: 0.75;
+    }
+    /* left arm */
+    .tommy .arm-l {
+      position: absolute;
+      top: 36px;
+      left: 4px;
+      width: 12px;
+      height: 56px;
+      background: #1d1526;
+      border-radius: 6px;
+      transform: rotate(6deg);
+    }
+    /* right arm */
+    .tommy .arm-r {
+      position: absolute;
+      top: 36px;
+      right: 4px;
+      width: 12px;
+      height: 56px;
+      background: #1d1526;
+      border-radius: 6px;
+      transform: rotate(-8deg);
+    }
+    /* legs — dark trousers */
+    .tommy .leg-l,
+    .tommy .leg-r {
+      position: absolute;
+      bottom: 0;
+      width: 18px;
+      height: 70px;
+      background: linear-gradient(180deg, #2b2038 0%, #1a1324 100%);
+      border-radius: 6px 6px 4px 4px;
+    }
+    .tommy .leg-l { left: 8px; transform: rotate(1.5deg); }
+    .tommy .leg-r { right: 8px; transform: rotate(-1.5deg); }
+
+    /* Neon reflection glow on water */
+    .scene-reflection {
+      position: absolute;
+      left: 50%;
+      bottom: 6%;
+      width: 300px;
+      height: 40px;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, rgba(255,127,196,0.45), transparent);
+      filter: blur(6px);
+    }
+
+    /* ============================================================
+       Pink & sky-blue wash over the scene
+       ============================================================ */
     .bg-wash {
       position: fixed;
       inset: 0;
-      z-index: 0;
+      z-index: 1;
       pointer-events: none;
       background: linear-gradient(
         160deg,
-        rgba(252, 228, 240, 0.5) 0%,
-        rgba(232, 244, 253, 0.38) 45%,
-        rgba(214, 236, 252, 0.5) 100%
+        rgba(252, 228, 240, 0.45) 0%,
+        rgba(232, 244, 253, 0.32) 45%,
+        rgba(214, 236, 252, 0.45) 100%
       );
-    }
-
-    /* Decorative soft orbs */
-    body::before,
-    body::after {
-      content: '';
-      position: fixed;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
-      will-change: transform;
-      transform: translateZ(0);
-    }
-
-    body::before {
-      top: -120px;
-      right: -80px;
-      width: min(380px, 55vw);
-      height: min(380px, 55vw);
-      background: radial-gradient(circle, rgba(255, 182, 213, 0.35) 0%, transparent 70%);
-      filter: blur(20px);
-    }
-
-    body::after {
-      bottom: -120px;
-      left: -80px;
-      width: min(420px, 60vw);
-      height: min(420px, 60vw);
-      background: radial-gradient(circle, rgba(145, 200, 245, 0.3) 0%, transparent 70%);
-      filter: blur(20px);
     }
 
     .card {
@@ -132,14 +323,8 @@
     }
 
     @keyframes cardIn {
-      from {
-        opacity: 0;
-        transform: translate3d(0, 24px, 0) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-      }
+      from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.98); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
     .eyebrow {
@@ -207,9 +392,7 @@
       text-wrap: pretty;
     }
 
-    .cta-wrap {
-      margin-bottom: clamp(1.2rem, 3.5vw, 1.8rem);
-    }
+    .cta-wrap { margin-bottom: clamp(1.2rem, 3.5vw, 1.8rem); }
 
     .cta-button {
       display: inline-flex;
@@ -265,9 +448,7 @@
         0 2px 0 rgba(255, 255, 255, 0.4) inset;
     }
 
-    .cta-button:hover::after {
-      left: 100%;
-    }
+    .cta-button:hover::after { left: 100%; }
 
     .cta-button:active {
       transform: translate3d(0, 1px, 0) scale(0.985);
@@ -306,11 +487,7 @@
       white-space: nowrap;
     }
 
-    .trust-item svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
+    .trust-item svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     .star-fill { color: #f5b83d; }
     .check-fill { color: #6bbf8a; }
@@ -325,11 +502,8 @@
       text-wrap: balance;
     }
 
-    /* Reduced motion preference */
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
@@ -337,34 +511,20 @@
       }
       .card { animation: none; opacity: 1; transform: none; }
       .cta-button::after { display: none; }
-      .bg-cover { filter: blur(3px) saturate(1.1) brightness(1.02); }
+      .tommy { animation: none; }
     }
 
-    /* Small phones */
     @media (max-width: 380px) {
-      .card {
-        padding: 1.4rem 1rem 1.3rem;
-        border-radius: 24px;
-      }
-      .trust-row {
-        gap: 0.6rem;
-      }
-      .trust-item svg {
-        width: 13px;
-        height: 13px;
-      }
+      .card { padding: 1.4rem 1rem 1.3rem; border-radius: 24px; }
+      .trust-row { gap: 0.6rem; }
+      .trust-item svg { width: 13px; height: 13px; }
+      .hotel { width: 220px; height: 190px; }
+      .tommy { width: 52px; height: 140px; }
     }
 
-    /* Landscape phones — compact & smooth */
     @media (max-height: 520px) and (orientation: landscape) {
-      body {
-        align-items: flex-start;
-        padding-top: 1rem;
-        padding-bottom: 1rem;
-      }
-      .card {
-        padding: 1.2rem 1.5rem;
-      }
+      body { align-items: flex-start; padding-top: 1rem; padding-bottom: 1rem; }
+      .card { padding: 1.2rem 1.5rem; }
       .eyebrow { margin-bottom: 0.8rem; }
       h1 { font-size: clamp(1.4rem, 4.5vw, 2rem); margin-bottom: 0.5rem; }
       .subtext { margin-bottom: 1rem; font-size: 0.85rem; }
@@ -376,9 +536,30 @@
   </style>
 </head>
 <body>
-  <!-- Vice City background — Tommy near hotel, light blur & faded -->
-  <div class="bg-cover" aria-hidden="true"></div>
-  <!-- Themed pink & sky-blue wash -->
+  <!-- CSS-only Vice City scene: Tommy standing near a neon hotel -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene-sky"></div>
+    <div class="scene-sun"></div>
+    <div class="scene-sea"></div>
+    <div class="palm palm-1"></div>
+    <div class="palm palm-2"></div>
+    <div class="hotel"></div>
+    <div class="boardwalk"></div>
+
+    <!-- Tommy silhouette -->
+    <div class="tommy">
+      <div class="head"></div>
+      <div class="arm-l"></div>
+      <div class="arm-r"></div>
+      <div class="torso"></div>
+      <div class="leg-l"></div>
+      <div class="leg-r"></div>
+    </div>
+
+    <div class="scene-reflection"></div>
+  </div>
+
+  <!-- Soft themed wash -->
   <div class="bg-wash" aria-hidden="true"></div>
 
   <main class="card">
