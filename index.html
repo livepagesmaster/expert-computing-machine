@@ -50,24 +50,24 @@
       background-attachment: fixed;
     }
 
-    /* Vice City cover background — less blur, still faded */
+    /* Vice City background — Tommy near hotel, light blur & faded */
     .bg-cover {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
-      background-image: url('https://upload.wikimedia.org/wikipedia/en/2/2d/GTA_Vice_City_box_art.jpg');
-      /* Replace the URL above with your preferred Vice City cover image. */
+      background-image: url('https://static.wikia.nocookie.net/gta/images/7/7c/Tommy_Vercetti_Artwork.jpg/revision/latest?cb=20131015193312');
+      /* Replace URL above with your preferred "Tommy near hotel" image if needed. */
       background-size: cover;
-      background-position: center;
+      background-position: center 30%;
       background-repeat: no-repeat;
-      filter: blur(4px) saturate(1.15) brightness(1.05);
-      opacity: 0.45;
-      transform: scale(1.04);
+      filter: blur(3px) saturate(1.1) brightness(1.02);
+      opacity: 0.5;
+      transform: scale(1.02);
       will-change: transform;
     }
 
-    /* Soft pink & blue wash on top for theme cohesion */
+    /* Pink & sky-blue wash on top for theme cohesion */
     .bg-wash {
       position: fixed;
       inset: 0;
@@ -75,9 +75,9 @@
       pointer-events: none;
       background: linear-gradient(
         160deg,
-        rgba(252, 228, 240, 0.55) 0%,
-        rgba(232, 244, 253, 0.42) 45%,
-        rgba(214, 236, 252, 0.55) 100%
+        rgba(252, 228, 240, 0.5) 0%,
+        rgba(232, 244, 253, 0.38) 45%,
+        rgba(214, 236, 252, 0.5) 100%
       );
     }
 
@@ -98,7 +98,7 @@
       right: -80px;
       width: min(380px, 55vw);
       height: min(380px, 55vw);
-      background: radial-gradient(circle, rgba(255, 182, 213, 0.4) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 182, 213, 0.35) 0%, transparent 70%);
       filter: blur(20px);
     }
 
@@ -107,7 +107,7 @@
       left: -80px;
       width: min(420px, 60vw);
       height: min(420px, 60vw);
-      background: radial-gradient(circle, rgba(145, 200, 245, 0.35) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(145, 200, 245, 0.3) 0%, transparent 70%);
       filter: blur(20px);
     }
 
@@ -336,7 +336,7 @@
       }
       .card { animation: none; opacity: 1; transform: none; }
       .cta-button::after { display: none; }
-      .bg-cover { filter: blur(4px) saturate(1.1) brightness(1.05); }
+      .bg-cover { filter: blur(3px) saturate(1.1) brightness(1.02); }
     }
 
     /* Small phones */
@@ -375,7 +375,7 @@
   </style>
 </head>
 <body>
-  <!-- Vice City cover background — less blur, faded -->
+  <!-- Vice City background — Tommy near hotel, light blur & faded -->
   <div class="bg-cover" aria-hidden="true"></div>
   <!-- Themed pink & sky-blue wash -->
   <div class="bg-wash" aria-hidden="true"></div>
